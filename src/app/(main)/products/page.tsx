@@ -1,4 +1,4 @@
-import ProductList from "@/components/customer/product/ProductList";
+import ProductList from "@/components/product/ProductList";
 
 export default function ProductPage() {
   return <ProductList />;

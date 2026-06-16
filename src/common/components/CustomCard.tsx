@@ -3,6 +3,7 @@ import { cn, formatPrice } from "@/lib/utils";
 export interface CustomCardProduct {
   id: string;
   name: string;
+  brand?: string;
   series?: string;
   nibType?: string;
   inkType?: string;
@@ -11,6 +12,8 @@ export interface CustomCardProduct {
   discount?: number;
   stock: number;
   isActive: boolean;
+  description?: string;
+  features?: string[];
   // UI-only fields (not from BE yet)
   image?: string;
   imageBg?: string;
@@ -22,8 +25,6 @@ interface CustomCardProps {
   onClick?: (product: CustomCardProduct) => void;
   className?: string;
 }
-
-
 
 export default function CustomCard({
   product,
@@ -47,11 +48,11 @@ export default function CustomCard({
     >
       {/* Image */}
       <div
-        className="relative h-[90px] flex items-center justify-center text-[30px]"
+        className="relative h-[113px] flex items-center justify-center text-[38px]"
         style={{ background: imageBg ?? "#fff8ee" }}
       >
         {discount && (
-          <div className="absolute top-2 left-2 bg-[#c0392b] text-white text-[10px] font-semibold px-2 py-0.5 rounded-full leading-none">
+          <div className="absolute top-2 left-2 bg-[#c0392b] text-white text-[13px] font-semibold px-2 py-0.5 rounded-full leading-none">
             -{formatPrice(discount)}
           </div>
         )}
@@ -59,37 +60,36 @@ export default function CustomCard({
       </div>
 
       {/* Body */}
-      <div className="p-[10px]">
+      <div className="p-[13px]">
         {series && (
-          <div className="text-[10px] tracking-widest uppercase text-[#b08060] mb-0.5">
+          <div className="text-[13px] tracking-widest uppercase text-[#b08060] mb-0.5">
             {series}
           </div>
         )}
 
-        <div className="text-[12px] font-medium text-[#3d2b1a] leading-snug mb-0.5 line-clamp-2">
+        <div className="text-[15px] font-medium text-[#3d2b1a] leading-snug mb-0.5 line-clamp-2">
           {name}
         </div>
 
         <div className="flex justify-between items-center">
           <div>
-            <div className="text-[13px] font-medium text-[#6b4226]">
+            <div className="text-[16px] font-medium text-[#6b4226]">
               {formatPrice(finalPrice)}
             </div>
             {discount && (
-              <div className="text-[10px] text-[#b08060] line-through">
+              <div className="text-[13px] text-[#b08060] line-through">
                 {formatPrice(price)}
               </div>
             )}
           </div>
           <button
-            disabled={isOutOfStock}
-            className="w-[26px] h-[26px] rounded-full bg-[#6b4226] text-white text-base flex items-center justify-center shrink-0 disabled:bg-[#b08060] disabled:cursor-not-allowed"
+            className="px-3 h-[28px] rounded-full bg-[#6b4226] text-white text-[13px] font-medium flex items-center justify-center shrink-0 hover:bg-[#5a3720] transition-colors cursor-pointer"
             onClick={(e) => {
               e.stopPropagation();
-              onAddToCart?.(product);
+              onClick?.(product);
             }}
           >
-            +
+            View
           </button>
         </div>
       </div>
