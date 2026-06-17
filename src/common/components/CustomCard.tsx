@@ -1,4 +1,4 @@
-import { cn, formatPrice } from "@/lib/utils";
+import { cn, formatPrice } from '@/lib/utils';
 
 export interface CustomCardProduct {
   id: string;
@@ -26,12 +26,7 @@ interface CustomCardProps {
   className?: string;
 }
 
-export default function CustomCard({
-  product,
-  onAddToCart,
-  onClick,
-  className,
-}: CustomCardProps) {
+export default function CustomCard({ product, onAddToCart, onClick, className }: CustomCardProps) {
   const { name, series, price, discount, stock, image, imageBg } = product;
 
   const finalPrice = discount ? price - discount : price;
@@ -40,8 +35,8 @@ export default function CustomCard({
   return (
     <div
       className={cn(
-        "bg-white border border-[#e8d8c8] rounded-xl overflow-hidden cursor-pointer",
-        isOutOfStock && "opacity-60",
+        'bg-white border border-[#e8d8c8] rounded-xl overflow-hidden cursor-pointer flex flex-col',
+        isOutOfStock && 'opacity-60',
         className
       )}
       onClick={() => onClick?.(product)}
@@ -49,38 +44,26 @@ export default function CustomCard({
       {/* Image */}
       <div
         className="relative h-[113px] flex items-center justify-center text-[38px]"
-        style={{ background: imageBg ?? "#fff8ee" }}
+        style={{ background: imageBg ?? '#fff8ee' }}
       >
         {discount && (
           <div className="absolute top-2 left-2 bg-[#c0392b] text-white text-[13px] font-semibold px-2 py-0.5 rounded-full leading-none">
             -{formatPrice(discount)}
           </div>
         )}
-        <span>{image ?? "🎨"}</span>
+        <span>{image ?? '🎨'}</span>
       </div>
 
       {/* Body */}
-      <div className="p-[13px]">
-        {series && (
-          <div className="text-[13px] tracking-widest uppercase text-[#b08060] mb-0.5">
-            {series}
-          </div>
-        )}
+      <div className="p-[13px] flex flex-col flex-1">
+        {series && <div className="text-[13px] tracking-widest uppercase text-[#b08060] mb-0.5">{series}</div>}
 
-        <div className="text-[15px] font-medium text-[#3d2b1a] leading-snug mb-0.5 line-clamp-2">
-          {name}
-        </div>
+        <div className="text-[15px] font-medium text-[#3d2b1a] leading-snug mb-0.5 line-clamp-2">{name}</div>
 
-        <div className="flex justify-between items-center">
-          <div>
-            <div className="text-[16px] font-medium text-[#6b4226]">
-              {formatPrice(finalPrice)}
-            </div>
-            {discount && (
-              <div className="text-[13px] text-[#b08060] line-through">
-                {formatPrice(price)}
-              </div>
-            )}
+        <div className="flex justify-between items-center mt-auto pt-3">
+          <div className="flex justify-between items-center gap-4">
+            <div className="text-[16px] font-medium text-[#6b4226]">{formatPrice(finalPrice)}</div>
+            <div className="text-[13px] text-[#b08060] line-through h-[18px]">{discount ? formatPrice(price) : ''}</div>
           </div>
           <button
             className="px-3 h-[28px] rounded-full bg-[#6b4226] text-white text-[13px] font-medium flex items-center justify-center shrink-0 hover:bg-[#5a3720] transition-colors cursor-pointer"

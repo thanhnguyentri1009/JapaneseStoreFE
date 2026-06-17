@@ -1,6 +1,8 @@
 "use client";
 
 import { Minus, Plus, Trash2, ShoppingBag, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { routes } from "@/routes/Routers";
 import { useCartStore } from "@/store/cartStore";
 import { formatPrice } from "@/lib/utils";
 import {
@@ -19,6 +21,7 @@ interface CartDrawerProps {
 
 export default function CartDrawer({ open, onClose }: CartDrawerProps) {
   const { items, totalItems, totalPrice, updateQuantity, removeItem } = useCartStore();
+  const router = useRouter();
 
   return (
     <Drawer open={open} onOpenChange={(o) => !o && onClose()} direction="right">
@@ -122,7 +125,10 @@ export default function CartDrawer({ open, onClose }: CartDrawerProps) {
               <span className="text-[16px] text-[#7a5c42]">Total</span>
               <span className="text-[22px] font-bold text-[#6b4226]">{formatPrice(totalPrice)}</span>
             </div>
-            <button className="w-full h-[50px] rounded-xl bg-[#6b4226] text-white text-[17px] font-semibold hover:bg-[#5a3720] transition-colors cursor-pointer">
+            <button
+              onClick={() => { onClose(); router.push(routes.CHECKOUT); }}
+              className="w-full h-[50px] rounded-xl bg-[#6b4226] text-white text-[17px] font-semibold hover:bg-[#5a3720] transition-colors cursor-pointer"
+            >
               Checkout
             </button>
           </DrawerFooter>
