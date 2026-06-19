@@ -12,7 +12,7 @@ import CartDrawer from '@/components/cart/CartDrawer';
 const NAV_LINKS = [
   { label: 'Home', href: routes.HOME },
   { label: 'Product', href: routes.PRODUCTS },
-  { label: 'About', href: routes.ABOUT },
+  // { label: 'About', href: routes.ABOUT },
 ];
 
 export default function Header() {

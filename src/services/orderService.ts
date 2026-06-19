@@ -11,6 +11,9 @@ const orderService = {
 
   createPayment: (payload: CreatePaymentPayload) =>
     defaultAxios.post(API_URL.payment.payments, payload),
+
+  getOrdersByCustomer: (customerId: string) =>
+    defaultAxios.get<Order[]>(API_URL.order.ordersByCustomer(customerId)),
 };
 
 export default orderService;
