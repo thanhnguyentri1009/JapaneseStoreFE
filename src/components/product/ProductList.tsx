@@ -92,7 +92,7 @@ export default function ProductList() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-5 py-6 flex flex-col min-h-[calc(100vh-65px)]">
+    <div className="max-w-[1600px] mx-auto px-6 py-6 flex flex-col min-h-[calc(100vh-65px)]">
       {/* Page header */}
       <div className="mb-5">
         <h1 className="text-[25px] font-medium text-[#6b4226]">Products</h1>
@@ -158,13 +158,13 @@ export default function ProductList() {
       {/* ── Main content ── */}
       <div className="flex-1 flex flex-col">
         {loading ? (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {Array.from({ length: perPage }).map((_, i) => (
               <div key={i} className="bg-white border border-[#e8d8c8] rounded-xl h-[200px] animate-pulse" />
             ))}
           </div>
         ) : products.length > 0 ? (
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {products.map((product) => (
               <CustomCard key={product.id} product={product} onClick={(p) => setSelectedProduct(p)} />
             ))}
