@@ -1,11 +1,12 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { SlidersHorizontal, Search } from 'lucide-react';
+import { SlidersHorizontal, Search, Filter } from 'lucide-react';
 import CustomCard, { type CustomCardProduct } from '@/common/components/CustomCard';
 import ProductDetailModal from '@/components/product/ProductDetailModal';
 import productService from '@/services/productService';
 import { usePagination } from '@/hooks/usePagination';
+import { Input } from '@/components/ui/input';
 import type { Product } from '@/types/product';
 import {
   Pagination,
@@ -34,7 +35,7 @@ function mapToCardProduct(p: Product): CustomCardProduct {
     series: p.series,
     nibType: p.detail?.nibType,
     inkType: p.detail?.inkType,
-    colorCount: p.detail?.colorCount,
+    size: p.detail?.size,
     price: Number(p.price),
     discount: p.discount !== undefined ? Number(p.discount) : undefined,
     stock: p.detail?.stock ?? 0,
@@ -51,6 +52,7 @@ export default function ProductList() {
   const [loading, setLoading] = useState(false);
   const [sort, setSort] = useState('newest');
   const [search, setSearch] = useState('');
+  const [size, setSize] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<CustomCardProduct | null>(null);
 
   const { page, perPage, totalPages, handlePageChange, handlePerPageChange } = usePagination({
@@ -64,7 +66,8 @@ export default function ProductList() {
       .getProducts({
         page,
         perPage,
-        search: search || undefined,
+        searchText: search || undefined,
+        size: size ? Number(size) : undefined,
         sort,
       })
       .then((res) => {
@@ -72,7 +75,7 @@ export default function ProductList() {
         setTotal(res.data.total);
       })
       .finally(() => setLoading(false));
-  }, [page, perPage, search, sort]);
+  }, [page, perPage, search, size, sort]);
 
   useEffect(() => {
     fetchProducts();
@@ -80,6 +83,11 @@ export default function ProductList() {
 
   function handleSearchChange(value: string) {
     setSearch(value);
+    handlePageChange(1);
+  }
+
+  function handleSizeChange(value: string) {
+    setSize(value.replace(/\D/g, ''));
     handlePageChange(1);
   }
 
@@ -101,6 +109,17 @@ export default function ProductList() {
             value={search}
             onChange={(e) => handleSearchChange(e.target.value)}
             className="text-[15px] text-[#3d2b1a] outline-none w-full bg-transparent placeholder:text-[#b08060]"
+          />
+        </div>
+        <div className="flex items-center gap-2 bg-white border border-[#e8d8c8] rounded-xl px-3 py-2">
+          <Filter size={18} className="text-[#b08060] shrink-0" />
+          <Input
+            type="number"
+            min={1}
+            placeholder="Size"
+            value={size}
+            onChange={(e) => handleSizeChange(e.target.value)}
+            className="w-[90px] h-auto border-0 shadow-none p-0 text-[15px] text-[#3d2b1a] focus-visible:ring-0"
           />
         </div>
         <div className="flex items-center gap-2 bg-white border border-[#e8d8c8] rounded-xl px-3 py-2">

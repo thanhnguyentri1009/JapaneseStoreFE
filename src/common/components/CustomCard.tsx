@@ -7,7 +7,7 @@ export interface CustomCardProduct {
   series?: string;
   nibType?: string;
   inkType?: string;
-  colorCount?: number;
+  size?: number;
   price: number;
   discount?: number;
   stock: number;

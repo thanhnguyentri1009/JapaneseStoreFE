@@ -114,7 +114,7 @@ export default function ProductDetailModal({ product, open, onClose, onAddToCart
               </div>
 
               {/* Type info tags */}
-              {(product.inkType || product.nibType || product.colorCount) && (
+              {(product.inkType || product.nibType || product.size) && (
                 <div className="flex flex-wrap gap-2">
                   {product.inkType && (
                     <span className="text-[12px] px-3 py-1 rounded-full bg-[#f5ece4] text-[#6b4226] font-medium">
@@ -126,9 +126,9 @@ export default function ProductDetailModal({ product, open, onClose, onAddToCart
                       {product.nibType}
                     </span>
                   )}
-                  {product.colorCount && (
+                  {product.size && (
                     <span className="text-[12px] px-3 py-1 rounded-full bg-[#f5ece4] text-[#6b4226] font-medium">
-                      {product.colorCount} Colors
+                      {product.size} Colors
                     </span>
                   )}
                 </div>

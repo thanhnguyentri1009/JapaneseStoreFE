@@ -9,7 +9,7 @@ import { routes } from "@/routes/Routers";
 const PRODUCTS: CustomCardProduct[] = [
   {
     id: "1", name: "Honolulu 48 Colors Dual Tips Alcohol Art Markers", brand: "Ohuhu", series: "Honolulu",
-    inkType: "Alcohol Based", colorCount: 48, nibType: "Dual Tip",
+    inkType: "Alcohol Based", size: 48, nibType: "Dual Tip",
     price: 850000, discount: 170000, stock: 12, isActive: true, image: "🖊", imageBg: "#fff8ee",
     description: "Professional alcohol-based dual-tip markers with seamless blending and vibrant, long-lasting colors. Dries instantly with no smudging.",
     features: ["Dual Tip: Brush & Chisel / Brush & Fine", "48 Colors + 1 Colorless Blender", "Alcohol Based Ink, Dries Instantly", "Easy Blending, No Shading", "ACMI Non-Toxic Certified"],
@@ -23,14 +23,14 @@ const PRODUCTS: CustomCardProduct[] = [
   },
   {
     id: "3", name: "Zig Clean Color Real Brush Watercolor 48 Set", brand: "Kuretake", series: "Zig Clean Color",
-    inkType: "Water Based", colorCount: 48, nibType: "Real Brush",
+    inkType: "Water Based", size: 48, nibType: "Real Brush",
     price: 890000, discount: 134000, stock: 5, isActive: true, image: "🎨", imageBg: "#f5fff0",
     description: "Flexible real brush tip watercolor markers that behave like a real paintbrush. Ideal for lettering, painting, and illustration.",
     features: ["Real Brush Tip", "48 Vibrant Colors", "Water Based & Blendable", "Suitable for Lettering & Painting"],
   },
   {
     id: "4", name: "Copic Sketch Marker Set 12 Colors", brand: "Copic", series: "Copic Sketch",
-    inkType: "Alcohol Based", colorCount: 12, nibType: "Dual Tip",
+    inkType: "Alcohol Based", size: 12, nibType: "Dual Tip",
     price: 1250000, stock: 20, isActive: true, image: "🖋", imageBg: "#fdf5ee",
     description: "The industry-standard alcohol marker used by professionals worldwide. Refillable and replaceable nibs for lifetime use.",
     features: ["Dual Tip: Super Brush & Medium Broad", "Refillable Ink System", "Replaceable Nibs", "Blends Flawlessly"],
