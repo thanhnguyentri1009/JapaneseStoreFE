@@ -2,7 +2,7 @@
 
 import type { CustomCardProduct } from '@/common/components/CustomCard';
 import { Dialog, DialogClose, DialogContent, DialogTitle } from '@/components/ui/dialog';
-import { cn, formatPrice } from '@/lib/utils';
+import { cn, formatPrice, resolveImageUrl } from '@/lib/utils';
 import { useCartStore } from '@/store/cartStore';
 import { Check, Minus, Package, Plus, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -33,6 +33,7 @@ export default function ProductDetailModal({ product, open, onClose, onAddToCart
   if (!product) return null;
 
   const isOhuhu = product.brand?.toLowerCase() === 'ohuhu' || product.series?.toLowerCase() === 'ohuhu';
+  const isImageUrl = !!product.image && /^(https?:\/\/|\/)/.test(product.image);
 
   const finalPrice = product.discount ? product.price - product.discount : product.price;
   const isOutOfStock = product.stock === 0;
@@ -67,10 +68,18 @@ export default function ProductDetailModal({ product, open, onClose, onAddToCart
 
             {/* Left — image */}
             <div
-              className="w-1/2 flex items-center justify-center text-[100px] relative min-h-[260px]"
+              className="w-1/2 flex items-center justify-center text-[100px] relative min-h-[260px] overflow-hidden"
               style={{ background: product.imageBg ?? '#fff8ee' }}
             >
-              <span>{product.image ?? '🎨'}</span>
+              {isImageUrl ? (
+                <img
+                  src={resolveImageUrl(product.image)}
+                  alt={product.name}
+                  className="h-full w-full object-cover absolute inset-0"
+                />
+              ) : (
+                <span>{product.image ?? '🎨'}</span>
+              )}
               {product.discount && (
                 <div className="absolute top-4 left-4 bg-[#c0392b] text-white text-[13px] font-bold px-3 py-1 rounded-full">
                   -{formatPrice(product.discount)}

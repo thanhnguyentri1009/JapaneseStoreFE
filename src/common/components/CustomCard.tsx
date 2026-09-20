@@ -1,4 +1,4 @@
-import { cn, formatPrice } from '@/lib/utils';
+import { cn, formatPrice, resolveImageUrl } from '@/lib/utils';
 
 export interface CustomCardProduct {
   id: string;
@@ -14,10 +14,12 @@ export interface CustomCardProduct {
   isActive: boolean;
   description?: string;
   features?: string[];
-  // UI-only fields (not from BE yet)
+  // `image` is either a real BE image URL/path, or (for mock data) a placeholder emoji.
   image?: string;
   imageBg?: string;
 }
+
+const isImageUrl = (value?: string): boolean => !!value && /^(https?:\/\/|\/)/.test(value);
 
 interface CustomCardProps {
   product: CustomCardProduct;
@@ -43,7 +45,7 @@ export default function CustomCard({ product, onAddToCart, onClick, className }:
     >
       {/* Image */}
       <div
-        className="relative h-[113px] flex items-center justify-center text-[38px]"
+        className="relative h-[230px] flex items-center justify-center text-[38px] overflow-hidden"
         style={{ background: imageBg ?? '#fff8ee' }}
       >
         {discount && (
@@ -51,7 +53,11 @@ export default function CustomCard({ product, onAddToCart, onClick, className }:
             -{formatPrice(discount)}
           </div>
         )}
-        <span>{image ?? '🎨'}</span>
+        {isImageUrl(image) ? (
+          <img src={resolveImageUrl(image)} alt={name} className="h-full w-full object-cover" />
+        ) : (
+          <span>{image ?? '🎨'}</span>
+        )}
       </div>
 
       {/* Body */}
