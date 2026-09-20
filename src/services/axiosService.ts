@@ -1,11 +1,13 @@
 
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 
+import { API_URL } from '@/common/constants/apiUrl';
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 const TOKEN_KEY = 'access_token';
 
 interface RefreshTokenResponse {
-  accessToken: string;
+  access_token: string;
 }
 
 
@@ -59,11 +61,11 @@ const clearAuthState = (options?: { notify?: boolean; message?: string }) => {
 export const handleRefreshToken = async (): Promise<string | null> => {
   try {
     const res = await axios.post<AxiosResponse<RefreshTokenResponse>>(
-      `${BASE_URL}/auth/refresh-token`,
+      `${BASE_URL}${API_URL.auth.accountRefresh}`,
       {},
       { withCredentials: true }
     );
-    const accessToken = res.data?.data?.accessToken;
+    const accessToken = res.data?.data?.access_token;
     if (accessToken) setToken(accessToken);
     return accessToken ?? null;
   } catch (error) {
@@ -99,7 +101,7 @@ const createResponseErrorHandler =
       }
     }
 
-    if (status === 403) {
+    if (status === 403 || status === 401) {
       clearAuthState();
       return Promise.reject(error);
     }

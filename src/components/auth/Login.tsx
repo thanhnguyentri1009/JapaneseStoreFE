@@ -30,7 +30,6 @@ export default function Login() {
     mutationFn: authService.login,
     onSuccess: ({ data }: { data: AuthResponse }) => {
       localStorage.setItem('access_token', data.access_token);
-      localStorage.setItem('refresh_token', data.refresh_token);
       window.location.href = routes.HOME;
     },
     onError: () => {

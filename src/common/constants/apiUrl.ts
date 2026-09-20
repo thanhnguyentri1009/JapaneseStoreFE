@@ -5,6 +5,7 @@ export const API_URL = {
     accountRegister: '/auth/register',
     accountLogin: '/auth/login',
     accountRefresh: '/auth/refresh',
+    accountLogout: '/auth/logout',
     accountChangeRole: (id: string) => `/accounts/${id}/role`,
   },
 

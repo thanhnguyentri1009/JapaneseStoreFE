@@ -7,10 +7,12 @@ const authService = {
 
   register: (payload: RegisterPayload) => defaultAxios.post(API_URL.auth.accountRegister, payload),
 
-  refresh: (refreshToken: string) =>
-    defaultAxios.post<AuthResponse>(API_URL.auth.accountRefresh, { refresh_token: refreshToken }),
-
-  logout: () => {
+  logout: async () => {
+    try {
+      await defaultAxios.post(API_URL.auth.accountLogout);
+    } catch {
+      // best-effort — proceed to clear local state regardless
+    }
     localStorage.removeItem('access_token');
     window.location.href = '/login';
   },
