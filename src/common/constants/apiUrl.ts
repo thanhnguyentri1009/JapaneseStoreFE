@@ -1,4 +1,8 @@
 export const API_URL = {
+  checkout: {
+    checkout: '/checkout',
+  },
+
   auth: {
     accounts: '/accounts',
     accountById: (id: string) => `/accounts/${id}`,

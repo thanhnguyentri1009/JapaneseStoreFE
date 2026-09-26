@@ -36,9 +36,9 @@ export default function Profile() {
   });
 
   const { data: orders, isLoading: ordersLoading } = useQuery({
-    queryKey: ['orders', profile?.id],
-    queryFn: () => orderService.getOrdersByCustomer(profile!.id).then((res) => res.data),
-    enabled: activeTab === 'orders' && !!profile?.id,
+    queryKey: ['orders'],
+    queryFn: () => orderService.getMyOrders().then((res) => res.data.items),
+    enabled: activeTab === 'orders',
   });
 
   const form = useForm<ProfileFormValues>({

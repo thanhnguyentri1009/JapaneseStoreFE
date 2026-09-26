@@ -168,7 +168,16 @@ interface ProfileSectionProps {
   onSubmit: (v: ProfileFormValues) => void;
 }
 
-function ProfileSection({ profile, isLoading, isEditing, isPending, form, onEdit, onCancel, onSubmit }: ProfileSectionProps) {
+function ProfileSection({
+  profile,
+  isLoading,
+  isEditing,
+  isPending,
+  form,
+  onEdit,
+  onCancel,
+  onSubmit,
+}: ProfileSectionProps) {
   return (
     <>
       <div className="flex items-center justify-between mb-6">
@@ -194,7 +203,13 @@ function ProfileSection({ profile, isLoading, isEditing, isPending, form, onEdit
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-5">
             <CustomInput control={form.control} name="fullName" label="Full Name" placeholder="Your full name" />
-            <CustomInput control={form.control} name="phone" label="Phone Number" placeholder="Your phone number" type="tel" />
+            <CustomInput
+              control={form.control}
+              name="phone"
+              label="Phone Number"
+              placeholder="Your phone number"
+              type="tel"
+            />
             <CustomInput control={form.control} name="address" label="Address" placeholder="Your address" />
             <div className="flex gap-3 pt-2">
               <Button
@@ -233,9 +248,7 @@ function ProfileField({ label, value }: { label: string; value?: string }) {
   return (
     <div className="border-b border-[#f0e4d6] pb-4 last:border-0 last:pb-0">
       <p className="text-[12px] text-[#9b6b45] uppercase tracking-wide mb-1">{label}</p>
-      <p className="text-[15px] text-[#3d2b1a]">
-        {value || <span className="text-[#c8a882] italic">Not set</span>}
-      </p>
+      <p className="text-[15px] text-[#3d2b1a]">{value || <span className="text-[#c8a882] italic">Not set</span>}</p>
     </div>
   );
 }
@@ -243,18 +256,17 @@ function ProfileField({ label, value }: { label: string; value?: string }) {
 /* ── Orders section ────────────────────────────────────────────── */
 
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
-  PENDING:    { label: 'Pending',    className: 'bg-amber-100 text-amber-700' },
-  CONFIRMED:  { label: 'Confirmed',  className: 'bg-blue-100 text-blue-700' },
-  PROCESSING: { label: 'Processing', className: 'bg-purple-100 text-purple-700' },
-  DELIVERED:  { label: 'Delivered',  className: 'bg-green-100 text-green-700' },
-  CANCELLED:  { label: 'Cancelled',  className: 'bg-red-100 text-red-700' },
+  pending: { label: 'Pending', className: 'bg-amber-100 text-amber-700' },
+  confirmed: { label: 'Confirmed', className: 'bg-blue-100 text-blue-700' },
+  shipping: { label: 'Shipping', className: 'bg-purple-100 text-purple-700' },
+  delivered: { label: 'Delivered', className: 'bg-green-100 text-green-700' },
+  cancelled: { label: 'Cancelled', className: 'bg-red-100 text-red-700' },
 };
 
 interface Order {
   id: string;
   status: string;
-  createdAt: string;
-  note?: string;
+  orderedAt: string;
 }
 
 function OrdersSection({ orders, isLoading }: { orders: Order[] | undefined; isLoading: boolean }) {
@@ -277,8 +289,11 @@ function OrdersSection({ orders, isLoading }: { orders: Order[] | undefined; isL
       ) : (
         <div className="space-y-3">
           {orders.map((order) => {
-            const status = STATUS_STYLES[order.status] ?? { label: order.status, className: 'bg-gray-100 text-gray-600' };
-            const date = new Date(order.createdAt).toLocaleDateString('en-US', {
+            const status = STATUS_STYLES[order.status] ?? {
+              label: order.status,
+              className: 'bg-gray-100 text-gray-600',
+            };
+            const date = new Date(order.orderedAt).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'short',
               day: 'numeric',
@@ -289,13 +304,8 @@ function OrdersSection({ orders, isLoading }: { orders: Order[] | undefined; isL
                 className="flex items-center justify-between px-5 py-4 border border-[#e8d8c8] rounded-xl hover:bg-[#fdf8f2] transition-colors"
               >
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-[13px] font-medium text-[#3d2b1a]">
-                    #{order.id.slice(0, 8).toUpperCase()}
-                  </span>
+                  <span className="text-[13px] font-medium text-[#3d2b1a]">#{order.id.slice(0, 8).toUpperCase()}</span>
                   <span className="text-[12px] text-[#9b6b45]">{date}</span>
-                  {order.note && (
-                    <span className="text-[12px] text-[#c8a882] italic">{order.note}</span>
-                  )}
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={`text-[12px] font-medium px-3 py-1 rounded-full ${status.className}`}>

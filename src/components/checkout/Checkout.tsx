@@ -13,16 +13,16 @@ import { ShoppingBag, Truck, CreditCard, ChevronLeft } from 'lucide-react';
 import Link from 'next/link';
 
 const PAYMENT_METHODS: { value: PaymentMethod; label: string; description: string }[] = [
-  { value: 'COD', label: 'Cash on Delivery', description: 'Pay when you receive your order' },
-  { value: 'BANK_TRANSFER', label: 'Bank Transfer', description: 'Transfer before delivery' },
+  { value: 'cod', label: 'Cash on Delivery', description: 'Pay when you receive your order' },
+  { value: 'bank_transfer', label: 'Bank Transfer', description: 'Transfer before delivery' },
 ];
 
 export default function Checkout() {
   const router = useRouter();
   const { items, totalPrice, clearCart } = useCartStore();
 
-  const [form, setForm] = useState({ fullName: '', phone: '', address: '', note: '' });
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('COD');
+  const [form, setForm] = useState({ fullName: '', phone: '', address: '' });
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>('cod');
   const [loading, setLoading] = useState(false);
 
   const shippingFee = totalPrice >= 500000 ? 0 : 30000;
@@ -44,22 +44,12 @@ export default function Checkout() {
 
     setLoading(true);
     try {
-      const orderRes = await orderService.createOrder({ note: form.note || undefined });
-      const order = orderRes.data;
-
-      await orderService.createOrderItemsBulk({
-        orderId: order.id,
-        items: items.map((i) => ({
-          productId: i.product.id,
-          quantity: i.quantity,
-          nibType: i.nibType,
-        })),
-      });
-
-      await orderService.createPayment({
-        orderId: order.id,
-        method: paymentMethod,
-        amount: grandTotal,
+      await orderService.checkout({
+        name: form.fullName,
+        phone: form.phone,
+        newAddress: { address: form.address },
+        items: items.map((i) => ({ productId: i.product.id, quantity: i.quantity })),
+        paymentMethod,
       });
 
       clearCart();
@@ -105,7 +95,6 @@ export default function Checkout() {
       <div className="flex gap-8 items-start">
         {/* Left — shipping + payment */}
         <div className="flex-1 flex flex-col gap-6">
-
           {/* Shipping info */}
           <section className="bg-white border border-[#e8d8c8] rounded-2xl p-7">
             <div className="flex items-center gap-2 mb-5">
@@ -153,18 +142,6 @@ export default function Checkout() {
                   className="h-11 px-4 rounded-xl border border-[#e8d8c8] text-[15px] text-[#3d2b1a] placeholder:text-[#c8b09a] focus:outline-none focus:border-[#9b6b45] transition-colors"
                 />
               </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label className="text-[13px] font-medium text-[#7a5c42]">Note (optional)</label>
-                <textarea
-                  name="note"
-                  value={form.note}
-                  onChange={handleChange}
-                  rows={2}
-                  placeholder="Leave a note for the seller..."
-                  className="px-4 py-3 rounded-xl border border-[#e8d8c8] text-[15px] text-[#3d2b1a] placeholder:text-[#c8b09a] focus:outline-none focus:border-[#9b6b45] transition-colors resize-none"
-                />
-              </div>
             </div>
           </section>
 
@@ -193,9 +170,7 @@ export default function Checkout() {
                       paymentMethod === m.value ? 'border-[#9b6b45]' : 'border-[#c8b09a]'
                     )}
                   >
-                    {paymentMethod === m.value && (
-                      <div className="w-2.5 h-2.5 rounded-full bg-[#9b6b45]" />
-                    )}
+                    {paymentMethod === m.value && <div className="w-2.5 h-2.5 rounded-full bg-[#9b6b45]" />}
                   </div>
                   <div>
                     <p className="text-[15px] font-medium text-[#3d2b1a]">{m.label}</p>
@@ -220,9 +195,7 @@ export default function Checkout() {
             <ul className="space-y-3 mb-5">
               {items.map((item) => {
                 const key = item.nibType ? `${item.product.id}__${item.nibType}` : item.product.id;
-                const price = item.product.discount
-                  ? item.product.price - item.product.discount
-                  : item.product.price;
+                const price = item.product.discount ? item.product.price - item.product.discount : item.product.price;
                 return (
                   <li key={key} className="flex gap-3">
                     <div
@@ -232,12 +205,8 @@ export default function Checkout() {
                       {item.product.image ?? '🎨'}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[14px] font-medium text-[#3d2b1a] line-clamp-1">
-                        {item.product.name}
-                      </p>
-                      {item.nibType && (
-                        <p className="text-[12px] text-[#9b6b45]">{item.nibType}</p>
-                      )}
+                      <p className="text-[14px] font-medium text-[#3d2b1a] line-clamp-1">{item.product.name}</p>
+                      {item.nibType && <p className="text-[12px] text-[#9b6b45]">{item.nibType}</p>}
                       <p className="text-[13px] text-[#7a5c42]">x{item.quantity}</p>
                     </div>
                     <p className="text-[14px] font-semibold text-[#6b4226] shrink-0">
@@ -260,9 +229,7 @@ export default function Checkout() {
                 </span>
               </div>
               {shippingFee > 0 && (
-                <p className="text-[12px] text-[#b08060]">
-                  Free shipping on orders over {formatPrice(500000)}
-                </p>
+                <p className="text-[12px] text-[#b08060]">Free shipping on orders over {formatPrice(500000)}</p>
               )}
               <div className="flex justify-between text-[18px] font-bold text-[#3d2b1a] mt-2 pt-2 border-t border-[#e8d8c8]">
                 <span>Total</span>

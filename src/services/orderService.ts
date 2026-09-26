@@ -1,19 +1,14 @@
 import { API_URL } from '@/common/constants/apiUrl';
-import type { CreateOrderPayload, CreateOrderItemsBulkPayload, CreatePaymentPayload, Order } from '@/types/order';
+import type { CheckoutPayload, Order } from '@/types/order';
+import type { PaginatedResponse } from '@/types/pagination';
 import defaultAxios from './axiosService';
 
 const orderService = {
-  createOrder: (payload: CreateOrderPayload) =>
-    defaultAxios.post<Order>(API_URL.order.orders, payload),
+  checkout: (payload: CheckoutPayload) => defaultAxios.post<Order>(API_URL.checkout.checkout, payload),
 
-  createOrderItemsBulk: (payload: CreateOrderItemsBulkPayload) =>
-    defaultAxios.post(API_URL.orderItem.orderItemsBulk, payload),
+  getMyOrders: () => defaultAxios.get<PaginatedResponse<Order>>(API_URL.order.orders, { params: { perPage: 50 } }),
 
-  createPayment: (payload: CreatePaymentPayload) =>
-    defaultAxios.post(API_URL.payment.payments, payload),
-
-  getOrdersByCustomer: (customerId: string) =>
-    defaultAxios.get<Order[]>(API_URL.order.ordersByCustomer(customerId)),
+  getOrdersByCustomer: (customerId: string) => defaultAxios.get<Order[]>(API_URL.order.ordersByCustomer(customerId)),
 };
 
 export default orderService;

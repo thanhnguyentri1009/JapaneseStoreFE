@@ -2,11 +2,11 @@ import { Package, ChevronRight } from 'lucide-react';
 import { Order } from '@/types/order';
 
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
-  PENDING: { label: 'Pending', className: 'bg-amber-100 text-amber-700' },
-  CONFIRMED: { label: 'Confirmed', className: 'bg-blue-100 text-blue-700' },
-  PROCESSING: { label: 'Processing', className: 'bg-purple-100 text-purple-700' },
-  DELIVERED: { label: 'Delivered', className: 'bg-green-100 text-green-700' },
-  CANCELLED: { label: 'Cancelled', className: 'bg-red-100 text-red-700' },
+  pending: { label: 'Pending', className: 'bg-amber-100 text-amber-700' },
+  confirmed: { label: 'Confirmed', className: 'bg-blue-100 text-blue-700' },
+  shipping: { label: 'Shipping', className: 'bg-purple-100 text-purple-700' },
+  delivered: { label: 'Delivered', className: 'bg-green-100 text-green-700' },
+  cancelled: { label: 'Cancelled', className: 'bg-red-100 text-red-700' },
 };
 
 interface OrdersSectionProps {
@@ -38,7 +38,7 @@ export default function OrdersSection({ orders, isLoading }: OrdersSectionProps)
               label: order.status,
               className: 'bg-gray-100 text-gray-600',
             };
-            const date = new Date(order.createdAt).toLocaleDateString('en-US', {
+            const date = new Date(order.orderedAt).toLocaleDateString('en-US', {
               year: 'numeric',
               month: 'short',
               day: 'numeric',
@@ -51,7 +51,6 @@ export default function OrdersSection({ orders, isLoading }: OrdersSectionProps)
                 <div className="flex flex-col gap-0.5">
                   <span className="text-[13px] font-medium text-[#3d2b1a]">#{order.id.slice(0, 8).toUpperCase()}</span>
                   <span className="text-[12px] text-[#9b6b45]">{date}</span>
-                  {order.note && <span className="text-[12px] text-[#c8a882] italic">{order.note}</span>}
                 </div>
                 <div className="flex items-center gap-3">
                   <span className={`text-[12px] font-medium px-3 py-1 rounded-full ${status.className}`}>
