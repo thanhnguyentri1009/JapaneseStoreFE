@@ -1,4 +1,3 @@
-
 import axios, { AxiosInstance, AxiosRequestConfig, AxiosResponse } from 'axios';
 
 import { API_URL } from '@/common/constants/apiUrl';
@@ -9,7 +8,6 @@ const TOKEN_KEY = 'access_token';
 interface RefreshTokenResponse {
   access_token: string;
 }
-
 
 const getToken = (): string | null => {
   try {
@@ -33,6 +31,16 @@ const removeToken = (): void => {
   } catch {
     // ignore
   }
+};
+
+// Every successful backend response is wrapped as { success, statusCode, data, timestamp, requestId }.
+// Unwrap it here so callers can treat `response.data` as the actual payload.
+const unwrapEnvelope = (response: AxiosResponse) => {
+  const body = response.data as unknown;
+  if (body && typeof body === 'object' && 'success' in body && 'data' in body) {
+    response.data = (body as { data: unknown }).data;
+  }
+  return response;
 };
 
 const defaultAxios = axios.create({
@@ -121,7 +129,7 @@ defaultAxios.interceptors.request.use((config) => {
   return config;
 });
 
-defaultAxios.interceptors.response.use(undefined, createResponseErrorHandler(defaultAxios, false));
+defaultAxios.interceptors.response.use(unwrapEnvelope, createResponseErrorHandler(defaultAxios, false));
 
 const uploadAxios = axios.create({
   baseURL: BASE_URL,
@@ -142,7 +150,7 @@ uploadAxios.interceptors.request.use((config) => {
   return config;
 });
 
-uploadAxios.interceptors.response.use(undefined, createResponseErrorHandler(uploadAxios, null));
+uploadAxios.interceptors.response.use(unwrapEnvelope, createResponseErrorHandler(uploadAxios, null));
 
 export { defaultAxios, uploadAxios };
 

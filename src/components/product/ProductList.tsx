@@ -71,7 +71,7 @@ export default function ProductList() {
         sort,
       })
       .then((res) => {
-        setProducts(res.data.data.map(mapToCardProduct));
+        setProducts(res.data.items.map(mapToCardProduct));
         setTotal(res.data.total);
       })
       .finally(() => setLoading(false));
