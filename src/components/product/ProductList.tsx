@@ -3,11 +3,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { SlidersHorizontal, Search, Filter } from 'lucide-react';
 import CustomCard, { type CustomCardProduct } from '@/common/components/CustomCard';
+import { mapToCardProduct } from '@/lib/mapToCardProduct';
 import ProductDetailModal from '@/components/product/ProductDetailModal';
 import productService from '@/services/productService';
 import { usePagination } from '@/hooks/usePagination';
 import { Input } from '@/components/ui/input';
-import type { Product } from '@/types/product';
 import {
   Pagination,
   PaginationContent,
@@ -26,25 +26,6 @@ const SORT_OPTIONS = [
 ];
 
 const PER_PAGE_OPTIONS = [10, 20, 50];
-
-function mapToCardProduct(p: Product): CustomCardProduct {
-  return {
-    id: p.id,
-    name: p.name,
-    brand: p.brand?.name,
-    series: p.series,
-    nibType: p.detail?.nibType,
-    inkType: p.detail?.inkType,
-    size: p.detail?.size,
-    price: Number(p.price),
-    discount: p.discount !== undefined ? Number(p.discount) : undefined,
-    stock: p.detail?.stock ?? 0,
-    isActive: p.detail?.isActive ?? false,
-    description: p.detail?.descriptions ?? undefined,
-    features: p.features,
-    image: p.image,
-  };
-}
 
 export default function ProductList() {
   const [products, setProducts] = useState<CustomCardProduct[]>([]);

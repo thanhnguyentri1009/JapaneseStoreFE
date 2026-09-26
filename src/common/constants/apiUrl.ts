@@ -75,4 +75,8 @@ export const API_URL = {
   profile: {
     profileMe: '/profile/me',
   },
+
+  statistics: {
+    topSellingProducts: '/statistics/top-selling-products',
+  },
 };
